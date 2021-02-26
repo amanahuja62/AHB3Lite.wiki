@@ -1,0 +1,53 @@
+Welcome to the AHB3Lite wiki!
+Documentation for AMBA AHB_LITE
+
+* Master Interface
+
+** Output Signals (User Interface) -------------------
+1)	dataFetched [31:0] : This is the data fetched by master from slave.
+
+** Input Signals (User Interface) -----------
+*1)	iHBURST[2:0]*
+
+*2)	iHTRANS[1:0]*
+
+*3)	iHSIZE[2:0]*
+
+*4)	iHPROT[3:0]*
+
+*5)	iHMASTLOCK*
+
+*6)	iHADDR[31:0]*
+
+*7)	iHWDATA[31:0]*
+
+*8)	iHWRITE*
+
+** Registers/Flip Flops used by Master--------
+1)	*beatCounter[3:0]*: It keeps track of the number of beats of the ongoing burst.
+2)	*countLimit[3:0]* : It tells the maximum number of beats for the given transfer mode. It is made equal to the (number of beats in a transfer -1). For eg. In INCR4 burst transfer mode countlimit=3 .
+3)	*driveEnable*: It decides which control signals can be changed.
+When beatCounter equals countLimit, it implies only one beat in a transfer is left.
+
+** Internal signals used by Master--------
+1)	*resetBC*: This signal is active low. When asserted it resets the beat counter on the positive edge of the clk.
+2)	*incBC*: When asserted, beat counter increments itself on every positive edge of global clk.
+3)	*sampleData*: When asserted master drives dataFetched with the HRDATA (data received from slave).
+4)	*error*: This signal is asserted by master when slave gives error response.
+5)	*set3/set7/set15*: These signals decide whether countLimit register will be 3 or 7 or 15. Each of these signals are asserted/deasserted keeping burst mode in mind.
+
+** FSM States of Master--------
+1)	s_idle : Master comes to this state when reset signal is asserted. Under this state master performs *idle transfer.*
+2)	s_fbtw: Master comes to this state during* fixed burst write transfer. *
+3)	s_ubtw: Master comes to this state during *undefined burst write transfer.*
+4)	s_fbtr: Master comes to this state during *fixed burst read transfer.*
+5)	s_ubtr: Master comes to this state during *undefined burst read transfer.*
+
+
+
+
+
+
+
+
+Slave Interface
