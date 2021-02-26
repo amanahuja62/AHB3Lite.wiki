@@ -50,4 +50,4 @@ When beatCounter equals countLimit, it implies only one beat in a transfer is le
 
 
 
-Slave Interface
+
