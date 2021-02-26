@@ -38,7 +38,7 @@ When beatCounter equals countLimit, it implies only one beat in a transfer is le
 
 ** FSM States of Master--------
 1)	s_idle : Master comes to this state when reset signal is asserted. Under this state master performs *idle transfer.*
-2)	s_fbtw: Master comes to this state during* fixed burst write transfer. *
+2)	s_fbtw: Master comes to this state during *fixed burst write transfer.* 
 3)	s_ubtw: Master comes to this state during *undefined burst write transfer.*
 4)	s_fbtr: Master comes to this state during *fixed burst read transfer.*
 5)	s_ubtr: Master comes to this state during *undefined burst read transfer.*
